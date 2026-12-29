@@ -1,0 +1,12 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  ci:
+    uses: escarcelle/ci/.github/workflows/validate.yaml@71f76577418506a010a5bbf19dc7b781cc493bf2 # v1.0.0-dev.6
